@@ -94,6 +94,7 @@ EPS = {'MG1': dict(cuts=[2.4,7.2,12.0,16.8,19.2], hits=[0.08,19.2], sh=[1.2,3.35
 EPS['MG2'] = dict(EPS['MG1'])   # 2편 USB 앨범: 장면 시간이 1편과 같아 소리도 같은 틀
 EPS['MG3'] = dict(EPS['MG1'])   # 3편 싸바리 패키지: 같은 틀
 EPS['MG4'] = dict(EPS['MG1'])   # 4편 책자형 앨범: 같은 틀
+EPS['MG5'] = dict(EPS['MG1'])   # 5편 종이로만 만든 앨범(친환경): 같은 틀
 if __name__ == '__main__':
     for ep in sys.argv[1:]:
         E = EPS[ep]; d = E['dur']
