@@ -97,6 +97,7 @@ EPS['MG4'] = dict(EPS['MG1'])   # 4편 책자형 앨범: 같은 틀
 EPS['MG5'] = dict(EPS['MG1'])   # 5편 종이로만 만든 앨범(친환경): 같은 틀
 EPS['MG6'] = dict(EPS['MG1'])   # 6편 영상이 나오는 앨범: 같은 틀
 EPS['MG7'] = dict(EPS['MG1'])   # 7편 폰으로 듣는 앨범(보다코드): 같은 틀
+EPS['MG8'] = dict(EPS['MG1'])   # 8편 처음 만드는 내 음반(소량 인디 CD): 같은 틀
 if __name__ == '__main__':
     for ep in sys.argv[1:]:
         E = EPS[ep]; d = E['dur']
