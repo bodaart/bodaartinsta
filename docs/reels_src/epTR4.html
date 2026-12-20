@@ -1,0 +1,55 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:500;src:url(package/dist/public/static/Pretendard-Medium.otf)}
+@font-face{font-family:P;font-weight:600;src:url(package/dist/public/static/Pretendard-SemiBold.otf)}
+@font-face{font-family:P;font-weight:700;src:url(package/dist/public/static/Pretendard-Bold.otf)}
+@font-face{font-family:P;font-weight:800;src:url(package/dist/public/static/Pretendard-ExtraBold.otf)}
+@font-face{font-family:P;font-weight:900;src:url(package/dist/public/static/Pretendard-Black.otf)}
+@font-face{font-family:G;font-weight:400;src:url(gb/gowun-batang-korean-400-normal.woff2)}
+@font-face{font-family:G;font-weight:700;src:url(gb/gowun-batang-korean-700-normal.woff2)}
+@font-face{font-family:GL;font-weight:400;src:url(gb/gowun-batang-latin-400-normal.woff2)}
+@font-face{font-family:GL;font-weight:700;src:url(gb/gowun-batang-latin-700-normal.woff2)}
+html,body{margin:0;background:#0C0B10}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0C0B10;font-family:P;color:#F7F2EB}
+#stage *{position:absolute;box-sizing:border-box}
+.bg{left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.p3{left:0;top:0;width:1080px;height:1920px;perspective:1700px;perspective-origin:50% 45%}
+.card{border-radius:12px;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.65),0 10px 30px rgba(0,0,0,.4);transform-style:preserve-3d;background:#111}
+.card img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.card .gl{left:0;top:0;width:100%;height:100%;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 70%);mix-blend-mode:screen}
+.mask{overflow:hidden;white-space:nowrap}
+#stage .mask>div{position:relative;white-space:nowrap}
+.cmask{overflow:hidden}
+.sweep{left:-400px;top:-300px;width:700px;height:2600px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,240,220,.55) 50%,rgba(255,255,255,0) 100%);mix-blend-mode:screen;pointer-events:none}
+.flash{left:0;top:0;width:1080px;height:1920px;background:#FFF8F0}
+.vig{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 75% 65% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+.vigp{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(60,30,0,0) 50%,rgba(50,25,5,.35) 100%)}
+.glow{width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(196,135,124,.28) 0%,rgba(196,135,124,.10) 35%,rgba(0,0,0,0) 70%)}
+#grain{left:-20px;top:-20px;width:1120px;height:1960px;background-size:1120px 1960px;mix-blend-mode:overlay;opacity:.5}
+.pill{height:62px;border-radius:31px;padding:0 28px;line-height:62px;font-size:32px;font-weight:700;letter-spacing:-0.5px;white-space:nowrap}
+.rule{height:3px;background:#D9C6B2}
+/* 유성기판(SP) */
+.rec{border-radius:50%;background:radial-gradient(circle at 50% 50%,#0a0a0a 0 18.2%,#202020 18.6%,#0b0b0b 19.6%,rgba(0,0,0,0) 19.8%),radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 96.5%,#1b1b1b 97%,#090909 100%),repeating-radial-gradient(circle at 50% 50%,#121212 0px,#1e1e1e 1.6px,#0d0d0d 3.2px);box-shadow:0 46px 90px rgba(45,22,0,.5),0 10px 24px rgba(45,22,0,.35)}
+.rec .tracks{left:0;top:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,0) 0 31%,rgba(255,255,255,.05) 31.4%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 52%,rgba(255,255,255,.05) 52.4%,rgba(0,0,0,0) 53%,rgba(0,0,0,0) 74%,rgba(255,255,255,.04) 74.4%,rgba(0,0,0,0) 75%)}
+.rec .sheen{left:0;top:0;width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,236,205,.22) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 180deg,rgba(255,236,205,.15) 206deg,rgba(255,255,255,0) 236deg,rgba(255,255,255,0) 360deg);mix-blend-mode:screen;-webkit-mask:radial-gradient(circle,transparent 0 19.5%,#000 21% 96%,transparent 97%)}
+.rec .lab{border-radius:50%;background:radial-gradient(circle,#A83D2D 0 62%,#8C2E23 63% 100%);color:#F4E4C4;text-align:center;font-family:G,GL;font-weight:700}
+.rec .lring{border-radius:50%;border:2px solid rgba(244,228,196,.55)}
+.rec .lt{left:0;width:100%;white-space:nowrap;line-height:1.1}
+.rec .hole{border-radius:50%;background:#CBB998;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+/* 톤암 */
+.armbar{border-radius:7px;background:linear-gradient(90deg,#8a8578,#e9e4d6 45%,#9a9486)}
+.armhead{border-radius:8px;background:linear-gradient(90deg,#6f6a5f,#d8d2c2 50%,#7d776b);box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.armbase{border-radius:50%;background:radial-gradient(circle at 40% 35%,#f2ecdc,#8f897b 70%);box-shadow:0 10px 24px rgba(40,20,0,.45)}
+/* 카세트테이프 */
+.cas{border-radius:22px;background:linear-gradient(180deg,#3a332c,#26211c);box-shadow:0 50px 100px rgba(0,0,0,.6)}
+.cas .clab{border-radius:10px;background:#EEE3CA}
+.cas .cstripe{left:0;width:100%;background:linear-gradient(180deg,#C4562F,#A8402A)}
+.cas .cwin{border-radius:40px;background:#17120f;box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}
+.cas .reel{border-radius:50%;background:repeating-conic-gradient(#e8e0cf 0deg 22deg,#3b342d 22deg 60deg)}
+.cas .hub{border-radius:50%;background:#17120f}
+.cas .cbot{background:#4a4139;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+/* 도장 */
+.stamp{color:#9B2F23;border:9px solid #9B2F23;border-radius:16px;padding:0 30px;font-family:GL,G;font-weight:700;line-height:1.12;white-space:nowrap;mix-blend-mode:multiply;transform-origin:50% 50%}
+.strike{height:14px;background:#9B2F23;border-radius:7px;transform-origin:0 50%}
+.scr{width:2px;height:1920px;top:0;background:rgba(60,40,20,.25)}
+</style></head><body><div id="stage"></div>
+<script src="tr4.js"></script></body></html>
